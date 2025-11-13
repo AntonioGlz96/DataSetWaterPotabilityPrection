@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción de Potabilidad del Agua</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            width: 420px;
+            text-align: center;
+        }
+        h1 {
+            color: #0077b6;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            background: #0077b6;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #0096c7;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .potable {
+            color: green;
+        }
+        .no-potable {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Predicción de Calidad del Agua</h1>
+        <form action="/predict" method="POST">
+            <input type="number" step="any" name="ph" placeholder="pH" required>
+            <input type="number" step="any" name="hardness" placeholder="Dureza (mg/L)" required>
+            <input type="number" step="any" name="solids" placeholder="Sólidos (ppm)" required>
+            <input type="number" step="any" name="chloramines" placeholder="Cloraminas (ppm)" required>
+            <input type="number" step="any" name="sulfate" placeholder="Sulfatos (mg/L)" required>
+            <input type="number" step="any" name="conductivity" placeholder="Conductividad (μS/cm)" required>
+            <input type="number" step="any" name="organic_carbon" placeholder="Carbono Orgánico (ppm)" required>
+            <input type="number" step="any" name="trihalomethanes" placeholder="Trihalometanos (μg/L)" required>
+            <input type="number" step="any" name="turbidity" placeholder="Turbidez (NTU)" required>
+
+            <button type="submit">Predecir</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result {% if 'NO' in prediction_text %}no-potable{% else %}potable{% endif %}">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
